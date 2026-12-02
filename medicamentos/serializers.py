@@ -19,3 +19,8 @@ class MedicamentoSerializer(serializers.ModelSerializer):
         extra_kwargs = {
             "preco": {"error_messages": {"min_value": "O preço deve ser maior que 0."}},
         }
+
+
+class VenderSerializer(serializers.Serializer):
+    quantidade = serializers.IntegerField(min_value=1)
+    receita_numero = serializers.CharField(required=False, allow_blank=True)

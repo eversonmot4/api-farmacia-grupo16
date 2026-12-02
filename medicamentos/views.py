@@ -1,8 +1,11 @@
-from rest_framework import viewsets
+from django.db import transaction
+from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
+from rest_framework.response import Response
 
 from .models import Medicamento
-from .serializers import MedicamentoSerializer
+from .serializers import MedicamentoSerializer, VenderSerializer
 
 
 class MedicamentoViewSet(viewsets.ModelViewSet):
@@ -28,3 +31,32 @@ class MedicamentoViewSet(viewsets.ModelViewSet):
             queryset = queryset.filter(principio_ativo__icontains=principio_ativo.strip())
 
         return queryset
+
+    @action(detail=True, methods=["post"])
+    def vender(self, request, pk=None):
+        entrada = VenderSerializer(data=request.data)
+        entrada.is_valid(raise_exception=True)
+        quantidade = entrada.validated_data["quantidade"]
+        receita_numero = entrada.validated_data.get("receita_numero", "").strip()
+
+        medicamento = self.get_object()
+
+        with transaction.atomic():
+            medicamento = Medicamento.objects.select_for_update().get(pk=medicamento.pk)
+
+            if medicamento.exige_receita and not receita_numero:
+                return Response(
+                    {"receita_numero": ["Este medicamento exige receita."]},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            if medicamento.estoque < quantidade:
+                return Response(
+                    {"detail": f"Estoque insuficiente. Disponível: {medicamento.estoque}."},
+                    status=status.HTTP_409_CONFLICT,
+                )
+
+            medicamento.estoque -= quantidade
+            medicamento.save(update_fields=["estoque"])
+
+        return Response(MedicamentoSerializer(medicamento).data, status=status.HTTP_200_OK)
