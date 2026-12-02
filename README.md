@@ -25,3 +25,15 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto foram:
 * Django REST Framework: ferramenta utilizada para criar a API REST.
 * SQLite: banco de dados utilizado pelo projeto Django (padrão, sujeito à confirmação da configuração).
 * GitHub: plataforma utilizada para armazenar o código e a documentação.
+
+* ## 5. Instalação e execução
+
+### Pré-requisitos
+
+- Python instalado.
+- Git instalado.
+
+### Passo 1 — Clonar o repositório
+
+```bash
+git clone URL_DO_REPOSITORIO
