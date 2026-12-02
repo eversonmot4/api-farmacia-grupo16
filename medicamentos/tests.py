@@ -58,4 +58,9 @@ class MedicamentoAPITestCase(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.med_controlado.refresh_from_db()
         self.assertEqual(self.med_controlado.estoque, 8)
-# Create your tests here.
+    
+    def test_filtrar_por_principio_ativo(self):
+        response = self.client.get("/api/medicamentos/?principio_ativo=Dipirona")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["nome"], "Dipirona 500mg")
