@@ -1,3 +1,61 @@
 from django.test import TestCase
+from datetime import date, timedelta
+from decimal import Decimal
 
+from django.test import TestCase
+from rest_framework import status
+from rest_framework.test import APIClient
+
+from .models import Medicamento
+
+
+class MedicamentoAPITestCase(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.validade_futura = date.today() + timedelta(days=180)
+        self.med_controlado = Medicamento.objects.create(
+            nome="Amoxicilina 500mg",
+            principio_ativo="Amoxicilina",
+            laboratorio="EMS",
+            preco=Decimal("35.90"),
+            estoque=10,
+            exige_receita=True,
+            validade=self.validade_futura,
+        )
+        self.med_livre = Medicamento.objects.create(
+            nome="Dipirona 500mg",
+            principio_ativo="Dipirona Sódica",
+            laboratorio="Medley",
+            preco=Decimal("12.50"),
+            estoque=5,
+            exige_receita=False,
+            validade=self.validade_futura,
+        )
+
+    def test_filtrar_por_exige_receita(self):
+        response = self.client.get("/api/medicamentos/?exige_receita=true")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["nome"], "Amoxicilina 500mg")
+
+    def test_vender_exige_receita_retorna_400_sem_receita(self):
+        url = f"/api/medicamentos/{self.med_controlado.id}/vender/"
+        response = self.client.post(url, {"quantidade": 1}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_vender_estoque_insuficiente_retorna_409(self):
+        url = f"/api/medicamentos/{self.med_livre.id}/vender/"
+        response = self.client.post(url, {"quantidade": 99}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+
+    def test_vender_com_sucesso_baixa_estoque(self):
+        url = f"/api/medicamentos/{self.med_controlado.id}/vender/"
+        response = self.client.post(
+            url,
+            {"quantidade": 2, "receita_numero": "RX-12345"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.med_controlado.refresh_from_db()
+        self.assertEqual(self.med_controlado.estoque, 8)
 # Create your tests here.
