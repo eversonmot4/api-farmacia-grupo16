@@ -36,7 +36,7 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto foram:
 ### Passo 1 — Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/eversonmot4/api-farmacia-grupo16.git
 
 ### Passo 2 — Entrar na pasta do projeto
 
