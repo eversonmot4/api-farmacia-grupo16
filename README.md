@@ -26,7 +26,7 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto foram:
 * SQLite: banco de dados utilizado pelo projeto Django (padrão, sujeito à confirmação da configuração).
 * GitHub: plataforma utilizada para armazenar o código e a documentação.
 
-* ## 5. Instalação e execução
+ ## 5. Instalação e execução
 
 ### Pré-requisitos
 
@@ -37,3 +37,74 @@ As tecnologias e ferramentas utilizadas no desenvolvimento do projeto foram:
 
 ```bash
 git clone URL_DO_REPOSITORIO
+
+### Passo 2 — Entrar na pasta do projeto
+
+```bash
+cd api-farmacia-grupo16
+```
+
+### Passo 3 — Criar o ambiente virtual
+
+```bash
+python -m venv venv
+```
+
+### Passo 4 — Ativar o ambiente virtual
+
+No Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### Passo 5 — Instalar as dependências
+
+```bash
+pip install -r requirements.txt
+```
+
+### Passo 6 — Preparar o banco de dados
+
+```bash
+python manage.py migrate
+```
+
+### Passo 7 — Executar o servidor
+
+```bash
+python manage.py runserver
+```
+
+Após iniciar o servidor, acesse:
+
+http://127.0.0.1:8000/api/medicamentos/
+
+A API estará disponível para receber requisições.
+
+## 8. Mini roteiro de execução
+
+Para executar e testar a API Farmácia, siga estas etapas:
+
+1. Abra o terminal na pasta principal do projeto.
+2. Ative o ambiente virtual.
+3. Instale as dependências, caso ainda não estejam instaladas.
+4. Execute as migrações do banco de dados:
+
+```bash
+python manage.py migrate
+```
+
+5. Inicie o servidor Django:
+
+```bash
+python manage.py runserver
+```
+
+6. Acesse a API pelo navegador:
+
+`http://127.0.0.1:8000/api/medicamentos/`
+
+7. Utilize ferramentas como o navegador ou Postman para testar as operações GET, POST, PUT, PATCH e DELETE, além da operação de venda.
+
+Para encerrar o servidor, pressione `CTRL + C` no terminal.
