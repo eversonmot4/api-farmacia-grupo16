@@ -91,3 +91,36 @@ class MedicamentoAPITestCase(TestCase):
             format="json",
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_cadastrar_medicamento_com_preco_zero_retorna_400(self):
+        response = self.client.post(
+            "/api/medicamentos/",
+            {
+               "nome": "Paracetamol",
+               "principio_ativo": "Paracetamol",
+               "laboratorio": "EMS",
+               "preco": "0.00",
+               "estoque": 10,
+               "exige_receita": False,
+               "validade": self.validade_futura,
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)  
+
+    def test_cadastrar_medicamento_com_validade_vencida_retorna_400(self):
+        validade_vencida = date.today() - timedelta(days=1)
+        response = self.client.post(
+            "/api/medicamentos/",
+          {
+              "nome": "Medicamento Vencido",
+              "principio_ativo": "Substância teste",
+              "laboratorio": "EMS",
+              "preco": "15.00",
+              "estoque": 10,
+              "exige_receita": False,
+              "validade": validade_vencida,
+           },
+           format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)    
