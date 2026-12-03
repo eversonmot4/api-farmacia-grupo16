@@ -64,3 +64,30 @@ class MedicamentoAPITestCase(TestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.data), 1)
         self.assertEqual(response.data[0]["nome"], "Dipirona 500mg")
+
+    def test_vender_com_quantidade_zero_retorna_400(self):
+        url = f"/api/medicamentos/{self.med_livre.id}/vender/"
+        response = self.client.post(
+            url,
+            {"quantidade": 0},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_vender_com_quantidade_negativa_retorna_400(self):
+        url = f"/api/medicamentos/{self.med_livre.id}/vender/"
+        response = self.client.post(
+            url,
+            {"quantidade": -2},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_vender_com_receita_em_branco_retorna_400(self):
+        url = f"/api/medicamentos/{self.med_controlado.id}/vender/"
+        response = self.client.post(
+            url,
+            {"quantidade": 1, "receita_numero": "   "},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
