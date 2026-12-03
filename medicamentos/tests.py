@@ -124,3 +124,19 @@ class MedicamentoAPITestCase(TestCase):
            format="json",
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)    
+
+    def test_filtrar_por_exige_receita_com_valor_invalido_retorna_400(self):
+        response = self.client.get(
+            "/api/medicamentos/?exige_receita=talvez"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_vender_medicamento_inexistente_retorna_404(self):
+        response = self.client.post(
+            "/api/medicamentos/9999/vender/",
+            {"quantidade": 1},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)    
