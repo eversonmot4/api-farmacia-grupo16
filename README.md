@@ -11,6 +11,10 @@ O sistema também possui regras de validação para evitar o cadastro de medicam
 ## 2. Integrantes do grupo
 
 Grupo: 16
+- Evelyn Lopes Carvalho - [GitHub](https://github.com/evecarvalhov)
+- Mateus Raniery de Sousa Campos - [GitHub](https://github.com/MateusCampos30)
+- Pedro da Cunha Soares - [GitHub](https://github.com/devPedro17)
+- Everson Borges Mota - [GitHub](https://github.com/eversonmot4)
 
 ## 3. Objetivo
 
