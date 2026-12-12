@@ -12,10 +12,10 @@ def validar_nao_vencido(valor):
 
 
 class Laboratorio(models.Model):
-    nome = models.CharField(max_length=150)
-    cnpj = models.CharField(max_length=18, unique=True)
-    telefone = models.CharField(max_length=20, blank=True)
-    email = models.EmailField(blank=True)
+    nome = models.CharField(max_length=120)
+    cnpj = models.CharField(max_length=14, unique=True)
+    telefone = models.CharField(max_length=15, blank=True)
+    ativo = models.BooleanField(default=True)
 
     class Meta:
         ordering = ["nome"]
@@ -27,10 +27,10 @@ class Laboratorio(models.Model):
 
 
 class Cliente(models.Model):
-    nome = models.CharField(max_length=150)
-    cpf = models.CharField(max_length=14, unique=True)
-    email = models.EmailField(unique=True)
+    nome = models.CharField(max_length=120)
+    cpf = models.CharField(max_length=11, unique=True)
     data_nascimento = models.DateField()
+    telefone = models.CharField(max_length=15, blank=True)
 
     class Meta:
         ordering = ["nome"]
@@ -68,21 +68,24 @@ class Medicamento(models.Model):
 
 
 class Venda(models.Model):
-    codigo = models.CharField(max_length=20, unique=True)
+    medicamento = models.ForeignKey(
+        Medicamento, on_delete=models.PROTECT, related_name="vendas"
+    )
     cliente = models.ForeignKey(
         Cliente,
-        on_delete=models.PROTECT,
-        related_name="vendas",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="compras",
     )
-    medicamento = models.ForeignKey(
-        Medicamento,
-        on_delete=models.PROTECT,
-        related_name="vendas",
-    )
+    data_venda = models.DateTimeField(auto_now_add=True)
     quantidade = models.PositiveIntegerField(validators=[MinValueValidator(1)])
-    valor_total = models.DecimalField(max_digits=10, decimal_places=2)
-    data_venda = models.DateTimeField(default=timezone.now)
-    receita_numero = models.CharField(max_length=50, blank=True)
+    valor_total = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal("0.01"))],
+    )
+    receita_numero = models.CharField(max_length=30, blank=True)
 
     class Meta:
         ordering = ["-data_venda"]
@@ -90,4 +93,4 @@ class Venda(models.Model):
         verbose_name_plural = "Vendas"
 
     def __str__(self):
-        return f"Venda {self.codigo}"
+        return f"Venda #{self.pk} - {self.medicamento}"

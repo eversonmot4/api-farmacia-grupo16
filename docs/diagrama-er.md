@@ -2,42 +2,41 @@
 
 ```mermaid
 erDiagram
-    LABORATORIO ||--o{ MEDICAMENTO : "fabrica"
-    CLIENTE ||--o{ VENDA : "realiza"
-    MEDICAMENTO ||--o{ VENDA : "aparece em"
+    LABORATORIO ||--o{ MEDICAMENTO : "fabrica (PROTECT)"
+    MEDICAMENTO ||--o{ VENDA : "é vendido em (PROTECT)"
+    CLIENTE |o--o{ VENDA : "compra (SET_NULL)"
 
     LABORATORIO {
-        bigint id PK
+        int id PK
         string nome
         string cnpj UK
         string telefone
-        string email
-    }
-    CLIENTE {
-        bigint id PK
-        string nome
-        string cpf UK
-        string email UK
-        date data_nascimento
+        bool ativo
     }
     MEDICAMENTO {
-        bigint id PK
+        int id PK
         string nome
         string principio_ativo
-        bigint laboratorio_id FK
+        int laboratorio_id FK
         decimal preco
         int estoque
-        boolean exige_receita
+        bool exige_receita
         date validade
     }
+    CLIENTE {
+        int id PK
+        string nome
+        string cpf UK
+        date data_nascimento
+        string telefone
+    }
     VENDA {
-        bigint id PK
-        string codigo UK
-        bigint cliente_id FK
-        bigint medicamento_id FK
+        int id PK
+        int medicamento_id FK
+        int cliente_id FK
+        datetime data_venda
         int quantidade
         decimal valor_total
-        datetime data_venda
         string receita_numero
     }
 ```
