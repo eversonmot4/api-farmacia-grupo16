@@ -29,23 +29,23 @@ O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de med
 
 ## 5. Como rodar do zero
 
-### Pré-requisitos
-- Git, Python 3, Docker e Docker Compose instalados.
-- Bibliotecas de desenvolvimento do MySQL para compilar o `mysqlclient`:
+### 5.1 Pré-requisitos
+- Git, Python 3 e Docker Desktop (Windows) ou Docker + Docker Compose (Linux).
+- **Observação para Linux** (no Windows o `mysqlclient` já instala pré-compilado, sem precisar de pacotes extras):
+  - **Garuda / Arch Linux:** `sudo pacman -S base-devel mariadb-libs pkgconf`
   - **Ubuntu / Debian:** `sudo apt install pkg-config default-libmysqlclient-dev build-essential`
-  - **Arch / Garuda Linux:** `sudo pacman -S base-devel mariadb-libs pkgconf`
 
-### 5.1 Passo a passo
+### 5.2 Passo a passo
 
 1. **Clonar o repositório**
    ```bash
-   git clone https://github.com/eversonmot4/api-farmacia-grupo16.git
+   git clone [https://github.com/SEU-USUARIO/api-farmacia-grupo16.git](https://github.com/SEU-USUARIO/api-farmacia-grupo16.git)
    cd api-farmacia-grupo16
    ```
 
 2. **Configurar as variáveis de ambiente**
    ```bash
-   cp .env.example .env        # Windows: copy .env.example .env
+   copy .env.example .env        # garuda linux: cp .env.example .env
    ```
    *(Edite o arquivo `.env` e defina senhas próprias, mantendo `DB_PASSWORD` igual a `MYSQL_PASSWORD`.)*
 
@@ -58,7 +58,7 @@ O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de med
 4. **Criar e ativar o ambiente virtual**
    ```bash
    python -m venv .venv
-   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   .venv\Scripts\activate         # garuda linux: source .venv/bin/activate
    ```
 
 5. **Instalar as dependências**
@@ -85,7 +85,7 @@ O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de med
 - **Admin:** `http://127.0.0.1:8000/admin/`
 - **Rodar os testes automatizados:** `python manage.py test`
 
-### 5.2 Conexão e Diagrama no DBeaver
+### 5.3 Conexão e Diagrama no DBeaver
 
 ![Conexão e Tabelas no DBeaver](docs/dbeaver-conexao.png)
 ![Diagrama ER no DBeaver](docs/dbeaver-diagrama.png)
