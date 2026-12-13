@@ -39,7 +39,7 @@ O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de med
 
 1. **Clonar o repositório**
    ```bash
-   git clone [https://github.com/SEU-USUARIO/api-farmacia-grupo16.git](https://github.com/SEU-USUARIO/api-farmacia-grupo16.git)
+   git clone https://github.com/eversonmot4/api-farmacia-grupo16.git
    cd api-farmacia-grupo16
    ```
 
