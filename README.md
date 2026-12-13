@@ -20,72 +20,75 @@ Grupo: 16
 
 O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de medicamentos, permitindo organizar informações como nome, princípio ativo, laboratório, preço, estoque, necessidade de receita médica e data de validade.
 
-## 4. Tecnologias utilizadas
+## 4. Tecnologias
 
-As tecnologias e ferramentas utilizadas no desenvolvimento do projeto foram:
+- Python 3
+- Django 6.1 + Django REST Framework 3.18
+- MySQL 8.4 (via Docker Compose)
+- `mysqlclient` e `python-dotenv`
 
-* Python: linguagem de programação utilizada no projeto.
-* Django: framework utilizado para desenvolver a aplicação.
-* Django REST Framework: ferramenta utilizada para criar a API REST.
-* SQLite: banco de dados utilizado pelo projeto Django.
-* GitHub: plataforma utilizada para armazenar o código e a documentação.
-
-## 5. Instalação e execução
+## 5. Como rodar do zero
 
 ### Pré-requisitos
+- Git, Python 3, Docker e Docker Compose instalados.
+- Bibliotecas de desenvolvimento do MySQL para compilar o `mysqlclient`:
+  - **Ubuntu / Debian:** `sudo apt install pkg-config default-libmysqlclient-dev build-essential`
+  - **Arch / Garuda Linux:** `sudo pacman -S base-devel mariadb-libs pkgconf`
 
-- Python instalado.
-- Git instalado.
+### 5.1 Passo a passo
 
-### Passo 1 — Clonar o repositório
+1. **Clonar o repositório**
+   ```bash
+   git clone https://github.com/eversonmot4/api-farmacia-grupo16.git
+   cd api-farmacia-grupo16
+   ```
 
-```bash
-git clone https://github.com/eversonmot4/api-farmacia-grupo16.git
-```
+2. **Configurar as variáveis de ambiente**
+   ```bash
+   cp .env.example .env        # Windows: copy .env.example .env
+   ```
+   *(Edite o arquivo `.env` e defina senhas próprias, mantendo `DB_PASSWORD` igual a `MYSQL_PASSWORD`.)*
 
-### Passo 2 — Entrar na pasta do projeto
+3. **Subir o banco MySQL no Docker e aguardar o status `healthy`**
+   ```bash
+   docker compose up -d
+   docker compose ps
+   ```
 
-```bash
-cd api-farmacia-grupo16
-```
+4. **Criar e ativar o ambiente virtual**
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   ```
 
-### Passo 3 — Criar o ambiente virtual
+5. **Instalar as dependências**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-python -m venv venv
-```
+6. **Aplicar as migrations**
+   ```bash
+   python manage.py migrate
+   ```
 
-### Passo 4 — Ativar o ambiente virtual
+7. **Criar o superusuário (para acessar o `/admin/`)**
+   ```bash
+   python manage.py createsuperuser
+   ```
 
-No Windows:
+8. **Iniciar o servidor**
+   ```bash
+   python manage.py runserver
+   ```
 
-```bash
-venv\Scripts\activate
-```
+- **API:** `http://127.0.0.1:8000/api/`
+- **Admin:** `http://127.0.0.1:8000/admin/`
+- **Rodar os testes automatizados:** `python manage.py test`
 
-### Passo 5 — Instalar as dependências
+### 5.2 Conexão e Diagrama no DBeaver
 
-```bash
-pip install -r requirements.txt
-```
-
-### Passo 6 — Preparar o banco de dados
-
-```bash
-python manage.py migrate
-```
-
-### Passo 7 — Executar o servidor
-
-```bash
-python manage.py runserver
-```
-
-Após iniciar o servidor, acesse:
-
-http://127.0.0.1:8000/api/medicamentos/
-
-A API estará disponível para receber requisições.
+![Conexão e Tabelas no DBeaver](docs/dbeaver-conexao.png)
+![Diagrama ER no DBeaver](docs/dbeaver-diagrama.png)
 
 ## 6. Endpoints da API
 
@@ -200,33 +203,3 @@ A API possui regras para garantir a integridade dos dados e o controle correto d
 - **Quantidade da venda:** deve ser um número inteiro maior que zero.
 - **Receita médica:** medicamentos que exigem receita precisam receber o número da receita durante a venda.
 - **Controle de estoque:** não é permitido realizar uma venda com quantidade superior à disponível no estoque.
-
-### Respostas de erro
-
-- **400 Bad Request:** ocorre quando os dados enviados são inválidos ou quando falta o número da receita obrigatória.
-- **409 Conflict:** ocorre quando não há estoque suficiente para realizar a venda.
-
-## 9. Mini roteiro de execução
-
-1. Clonar o repositório do projeto.
-2. Entrar na pasta da aplicação.
-3. Criar e ativar o ambiente virtual.
-4. Instalar as dependências utilizando o arquivo `requirements.txt`.
-5. Executar as migrações do banco de dados.
-6. Iniciar o servidor Django.
-7. Acessar `http://127.0.0.1:8000/api/medicamentos/`.
-8. Demonstrar as operações de cadastro, consulta, atualização, exclusão e venda de medicamentos.
-
-## 10. Mini roteiro de apresentação
-
-Nosso projeto é uma API REST desenvolvida para o gerenciamento de medicamentos de uma farmácia.
-
-A aplicação foi construída utilizando Python, Django e Django REST Framework, com o banco de dados SQLite.
-
-A API permite cadastrar, consultar, atualizar e excluir medicamentos, além de realizar vendas e controlar automaticamente a quantidade disponível no estoque.
-
-Também foram implementadas regras de validação, como impedir preços inválidos, datas de validade vencidas e vendas sem estoque suficiente.
-
-Além disso, o sistema verifica a necessidade de receita médica para determinados medicamentos.
-
-O objetivo principal é facilitar o gerenciamento dos medicamentos e garantir maior organização e controle das informações de uma farmácia.
