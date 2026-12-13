@@ -24,7 +24,7 @@ O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de med
 
 - Python 3
 - Django 6.1 + Django REST Framework 3.18
-- MySQL 8.4 (via Docker Compose)
+- MySQL 8.4 (via Docker Compose) — *utilizada no lugar da 8.0 porque o Django 6.1 exige MySQL 8.4 ou superior (`NotSupportedError` em versões anteriores)*
 - `mysqlclient` e `python-dotenv`
 
 ## 5. Como rodar do zero
