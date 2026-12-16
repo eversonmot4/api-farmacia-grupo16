@@ -2,21 +2,28 @@ from django.test import TestCase
 from datetime import date, timedelta
 from decimal import Decimal
 
-from django.test import TestCase
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from .models import Medicamento
+from .models import Laboratorio, Medicamento
 
 
 class MedicamentoAPITestCase(TestCase):
     def setUp(self):
         self.client = APIClient()
         self.validade_futura = date.today() + timedelta(days=180)
+
+        #Cria um laboratório para os medicamentos dos testes
+        self.laboratorio = Laboratorio.objects.create(
+            nome="Laboratório de Teste",
+            cnpj="12345678000191",
+            telefone="(99) 99999-9999",
+            ativo=True,
+      )
         self.med_controlado = Medicamento.objects.create(
             nome="Amoxicilina 500mg",
             principio_ativo="Amoxicilina",
-            laboratorio="EMS",
+            laboratorio=self.laboratorio,
             preco=Decimal("35.90"),
             estoque=10,
             exige_receita=True,
@@ -25,7 +32,7 @@ class MedicamentoAPITestCase(TestCase):
         self.med_livre = Medicamento.objects.create(
             nome="Dipirona 500mg",
             principio_ativo="Dipirona Sódica",
-            laboratorio="Medley",
+            laboratorio=self.laboratorio,
             preco=Decimal("12.50"),
             estoque=5,
             exige_receita=False,
@@ -98,7 +105,7 @@ class MedicamentoAPITestCase(TestCase):
             {
                "nome": "Paracetamol",
                "principio_ativo": "Paracetamol",
-               "laboratorio": "EMS",
+               "laboratorio": self.laboratorio.id,
                "preco": "0.00",
                "estoque": 10,
                "exige_receita": False,
@@ -115,7 +122,7 @@ class MedicamentoAPITestCase(TestCase):
           {
               "nome": "Medicamento Vencido",
               "principio_ativo": "Substância teste",
-              "laboratorio": "EMS",
+              "laboratorio": self.laboratorio.id,
               "preco": "15.00",
               "estoque": 10,
               "exige_receita": False,
@@ -139,4 +146,4 @@ class MedicamentoAPITestCase(TestCase):
             format="json",
         )
 
-        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)    
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
