@@ -90,6 +90,69 @@ O objetivo do projeto é desenvolver uma API que facilite o gerenciamento de med
 ![Conexão e Tabelas no DBeaver](docs/dbeaver-conexao.png)
 ![Diagrama ER no DBeaver](docs/dbeaver-diagrama.png)
 
+### 5.4. Novas entidades do sistema
+
+Nesta segunda etapa, foram adicionadas três novas entidades ao projeto, ampliando as funcionalidades da API e permitindo um gerenciamento mais completo das operações de uma farmácia.
+
+Laboratorio
+
+Responsável por armazenar os dados dos fabricantes dos medicamentos.
+
+Campos:
+
+* id: identificador do laboratório.
+* nome: nome do laboratório.
+* cnpj: CNPJ único do laboratório.
+* telefone: telefone para contato.
+* ativo: indica se o laboratório está ativo.
+
+Cliente
+
+Responsável por armazenar as informações dos clientes da farmácia.
+
+Campos:
+
+* id: identificador do cliente.
+* nome: nome completo.
+* cpf: CPF único do cliente.
+* data_nascimento: data de nascimento.
+* telefone: telefone para contato.
+
+Venda
+
+Responsável por registrar as vendas realizadas na farmácia.
+
+Campos:
+
+* id: identificador da venda.
+* medicamento: medicamento relacionado à venda.
+* cliente: cliente relacionado à venda, quando informado.
+* data_venda: data e horário em que a venda foi realizada.
+* quantidade: quantidade de unidades vendidas.
+* valor_total: valor total da venda.
+* receita_numero: número da receita médica, quando necessário.
+
+### 5.5. Relacionamentos entre as entidades
+
+As entidades foram relacionadas utilizando chaves estrangeiras (ForeignKey), permitindo organizar os dados e manter a integridade do banco de dados.
+
+Os relacionamentos são:
+
+* Um laboratório pode estar relacionado a vários medicamentos.
+* Cada medicamento pertence a um laboratório.
+* Um cliente pode realizar várias compras.
+* Uma venda pode estar relacionada a um cliente, mas também pode ser registrada sem essa informação.
+* Uma venda está sempre relacionada a um medicamento.
+
+Regras de exclusão
+
+Para preservar os registros e evitar perda de informações, foram utilizadas duas regras:
+
+* PROTECT: impede a exclusão de um laboratório que possui medicamentos cadastrados e de um medicamento que possui vendas registradas.
+* SET_NULL: permite excluir um cliente sem apagar o histórico das vendas realizadas.
+
+Essas regras ajudam a manter a integridade dos dados e preservar o histórico de operações da farmácia.
+
 ## 6. Endpoints da API
 
 A API disponibiliza os seguintes endpoints para o gerenciamento de medicamentos:
