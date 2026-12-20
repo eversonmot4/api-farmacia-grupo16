@@ -190,7 +190,7 @@ Exemplos:
 {
   "nome": "Dipirona",
   "principio_ativo": "Dipirona Sódica",
-  "laboratorio": "Medley",
+  "laboratorio": 1
   "preco": "12.50",
   "estoque": 100,
   "exige_receita": false,
@@ -218,7 +218,7 @@ Não é necessário enviar JSON no corpo da requisição.
 {
   "nome": "Dipirona",
   "principio_ativo": "Dipirona Sódica",
-  "laboratorio": "Medley",
+  "laboratorio": 1
   "preco": "15.00",
   "estoque": 80,
   "exige_receita": false,
@@ -249,6 +249,7 @@ Não é necessário enviar JSON no corpo da requisição.
 ```json
 {
   "quantidade": 2,
+  “cliente”: 1,
   "receita_numero": "123456"
 }
 ```
@@ -266,3 +267,96 @@ A API possui regras para garantir a integridade dos dados e o controle correto d
 - **Quantidade da venda:** deve ser um número inteiro maior que zero.
 - **Receita médica:** medicamentos que exigem receita precisam receber o número da receita durante a venda.
 - **Controle de estoque:** não é permitido realizar uma venda com quantidade superior à disponível no estoque.
+
+9. Endpoints das novas entidades
+
+Além dos endpoints de medicamentos, a API também possui rotas para o gerenciamento de laboratórios e clientes, além da consulta das vendas realizadas.
+
+9.1. Laboratórios
+
+Método	Rota	Descrição
+GET	/api/laboratorios/	Lista os laboratórios cadastrados.
+POST	/api/laboratorios/	Cadastra um novo laboratório.
+GET	/api/laboratorios/{id}/	Consulta um laboratório específico.
+PUT	/api/laboratorios/{id}/	Atualiza todos os dados do laboratório.
+PATCH	/api/laboratorios/{id}/	Atualiza parcialmente os dados.
+DELETE	/api/laboratorios/{id}/	Exclui um laboratório, caso não esteja vinculado a medicamentos.
+
+9.2. Clientes
+
+Método	Rota	Descrição
+GET	/api/clientes/	Lista os clientes cadastrados.
+POST	/api/clientes/	Cadastra um novo cliente.
+GET	/api/clientes/{id}/	Consulta um cliente específico.
+PUT	/api/clientes/{id}/	Atualiza todos os dados do cliente.
+PATCH	/api/clientes/{id}/	Atualiza parcialmente os dados.
+DELETE	/api/clientes/{id}/	Exclui um cliente.
+
+9.3. Vendas
+
+Método	Rota	Descrição
+GET	/api/vendas/	Consulta o histórico de vendas realizadas.
+POST	/api/medicamentos/{id}/vender/	Realiza a venda de um medicamento e registra a operação.
+
+9.4. Resumo de medicamentos
+
+Método	Rota	Descrição
+GET	/api/medicamentos/resumo/	Retorna informações resumidas sobre os medicamentos e o estoque.
+
+10. Filtros da API
+
+A API permite filtrar os medicamentos utilizando parâmetros na URL.
+
+Parâmetro	Exemplo	Descrição
+exige_receita	/api/medicamentos/?exige_receita=true	Retorna medicamentos que exigem receita médica.
+principio_ativo	/api/medicamentos/?principio_ativo=dipirona	Busca medicamentos pelo princípio ativo.
+laboratorio	/api/medicamentos/?laboratorio=1	Filtra medicamentos pelo ID do laboratório.
+
+11. Exemplos JSON das novas entidades
+
+11.1. Cadastro de laboratório
+
+POST /api/laboratorios/
+
+{
+  "nome": "Medley",
+  "cnpj": "12345678000199",
+  "telefone": "11999999999",
+  "ativo": true
+}
+
+11.2. Cadastro de cliente
+
+POST /api/clientes/
+
+{
+  "nome": "João da Silva",
+  "cpf": "12345678901",
+  "data_nascimento": "2000-05-15",
+  "telefone": "11999999999"
+}
+
+11.3. Consulta do histórico de vendas
+
+GET /api/vendas/
+
+A consulta retorna as vendas registradas no sistema, incluindo informações como medicamento, cliente, quantidade, data da venda e valor total.
+
+11.4. Resumo de medicamentos
+
+GET /api/medicamentos/resumo/
+
+Retorna informações gerais sobre a quantidade de medicamentos cadastrados e o total disponível em estoque.
+
+12. Respostas e códigos HTTP
+
+A API utiliza códigos HTTP para informar o resultado das operações.
+
+Código	Significado	Situação
+200	OK	Consulta ou atualização realizada com sucesso.
+201	Created	Cadastro realizado com sucesso.
+204	No Content	Exclusão realizada com sucesso.
+400	Bad Request	Dados inválidos ou informações obrigatórias ausentes.
+404	Not Found	Registro não encontrado.
+405	Method Not Allowed	Método HTTP não permitido para aquela rota.
+409	Conflict	Operação não permitida por conflito, como estoque insuficiente ou exclusão de laboratório vinculado a medicamentos.
