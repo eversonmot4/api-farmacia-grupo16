@@ -360,3 +360,46 @@ Código	Significado	Situação
 404	Not Found	Registro não encontrado.
 405	Method Not Allowed	Método HTTP não permitido para aquela rota.
 409	Conflict	Operação não permitida por conflito, como estoque insuficiente ou exclusão de laboratório vinculado a medicamentos.
+
+13. Como executar os testes
+
+O projeto possui testes automatizados para verificar o funcionamento da API e suas principais regras de negócio.
+
+Para executar os testes, abra o terminal na pasta do projeto e utilize o comando:
+
+python manage.py test
+
+O Django irá preparar o banco de dados de testes, executar os testes automatizados e apresentar o resultado no terminal.
+
+13.1. Principais cenários testados
+
+Os testes verificam situações como:
+
+* Cadastro e consulta de medicamentos.
+* Cadastro e consulta de laboratórios e clientes.
+* Validação de CNPJ duplicado.
+* Verificação dos relacionamentos entre medicamentos, laboratórios, clientes e vendas.
+* Realização de vendas e atualização automática do estoque.
+* Cálculo do valor total de uma venda.
+* Impedimento de vendas com estoque insuficiente.
+* Tratamento de clientes inexistentes.
+* Impedimento de exclusão de registros que estejam protegidos por relacionamentos.
+* Consulta do histórico de vendas.
+* Consulta do resumo de medicamentos e estoque.
+* Verificação de métodos HTTP não permitidos.
+
+13.2. Verificação das migrations
+
+Para verificar se existem alterações nos modelos que ainda precisam gerar migrations, execute:
+
+python manage.py makemigrations --check
+
+Se não houver alterações pendentes, o Django informará que não existem novas migrations para criar.
+
+14. Considerações finais
+
+A API Farmácia — Grupo 16 foi desenvolvida para organizar o gerenciamento de medicamentos, laboratórios, clientes e vendas.
+
+O projeto utiliza Django REST Framework para disponibilizar os recursos por meio de uma API REST, MySQL para armazenamento dos dados e Docker para facilitar a configuração do banco de dados.
+
+A documentação apresenta as instruções de instalação, execução, endpoints, exemplos de requisições e testes, facilitando a utilização e a avaliação do projeto.
